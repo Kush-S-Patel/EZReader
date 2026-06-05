@@ -1,0 +1,76 @@
+# ============================================================
+# EZReader pipeline configuration
+# ============================================================
+
+source:
+  # Normalized corpus produced by src/preprocess/normalize_mahabharata.py
+  normalized_json: "src/source/mahabharata/normalized/mahabharata_normalized.json"
+
+paths:
+  knowledge_dir: "build/knowledge"
+  translations_dir: "build/translations"
+  output_dir: "build/output"
+  graph_file: "build/knowledge/graph.gpickle"
+  seed_aliases: "ezreader/data/seed_aliases.json"
+
+chunking:
+  # Target Sanskrit word window per agent call. Scenes are kept whole where
+  # possible so multi-verse concepts are not severed. Larger windows = fewer
+  # scenes = fewer LLM calls (cheaper/faster) at the cost of bigger prompts.
+  min_words: 500
+  max_words: 2500
+  # Never split across a chapter boundary.
+  respect_chapter_boundaries: true
+
+llm:
+  provider: "mock"          # mock | openai  (overridden by EZREADER_LLM_PROVIDER)
+  temperature_extraction: 0.0
+  temperature_translation: 0.2
+  temperature_narrative: 0.7
+  max_retries: 3
+
+  # --- Cost / speed controls ---
+  # oneshot_mode = the WHOLE scene in ONE call (Sanskrit sent once). Cheapest.
+  # fast_mode = 2 calls/scene. Full path (both false) = ~7 calls/scene.
+  oneshot_mode: true
+  fast_mode: true
+  enable_validation: false  # set true for a separate consistency-audit call
+  validate_every: 0         # if >0 and validation on, audit only every Nth scene
+  flush_every: 10           # persist the graph + entity registry every N scenes
+
+  # GPT-5 reasoning effort — the biggest cost lever. minimal | low | medium | high
+  reasoning_effort: "low"             # used for the narrative/compose work
+  reasoning_effort_extraction: "minimal"  # used for structured extraction
+  max_output_tokens: 6000             # hard cap per call
+  include_literal: false              # also emit a literal translation (costs ~2x output)
+
+# Default audience profile. Override per-run from the CLI.
+audience:
+  name: "young_adult"
+  reading_age: 14
+  tone: "vivid but respectful"
+  reading_level: "grade 8"
+  content_sensitivity: "soften graphic violence; keep moral weight"
+
+# Literary style "inspiration" sources. The narrative agent borrows cadence and
+# structure (NOT plot) from these. Add or remove freely.
+style:
+  name: "mythic_storybook"
+  inspirations:
+    - "Rick Riordan's Percy Jackson (accessible mythic voice for younger readers)"
+    - "Neil Gaiman's Norse Mythology (clear, dramatic retelling of an epic cycle)"
+    - "R. K. Narayan's The Mahabharata (faithful, dignified Indian retelling)"
+  devices:
+    - "short scene-setting paragraphs"
+    - "concrete sensory detail"
+    - "dialogue that reveals character"
+  hard_constraints:
+    - "Never invent events, characters, or outcomes absent from the source."
+    - "Preserve canonical names and relationships exactly as resolved."
+    - "Do not import vocabulary or proper nouns from the inspiration sources."
+
+run:
+  # Limit scope for testing. null/empty means full corpus.
+  books: [1]          # e.g. [1, 2]  or  null for all
+  chapters: [1]       # e.g. [1, 2]  or  null for all chapters in selected books
+  resume: true        # skip chunks already present in the cache

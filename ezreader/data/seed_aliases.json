@@ -1,0 +1,139 @@
+{
+  "_comment": "Seed canonical-entity dictionary. Bootstraps the Entity Resolution Agent so that epithets collapse to one person/place. The LLM resolver extends this at runtime; this file guarantees the hardest, most famous cases are always correct even offline.",
+  "characters": {
+    "Arjuna": {
+      "type": "character",
+      "aliases": ["अर्जुन", "पार्थ", "धनंजय", "धनञ्जय", "कौन्तेय", "सव्यसाची", "सव्यसाचिन्", "गाण्डीवधन्वन्", "किरीटिन्", "फाल्गुन", "बीभत्सु", "जिष्णु", "Partha", "Dhananjaya", "Kaunteya", "Savyasachi", "Phalguna", "Bibhatsu", "Kiritin"],
+      "description": "Third Pandava, peerless archer, son of Kunti and Indra, wielder of the Gandiva bow."
+    },
+    "Yudhishthira": {
+      "type": "character",
+      "aliases": ["युधिष्ठिर", "धर्मराज", "धर्मराजन्", "अजातशत्रु", "कौन्तेय", "पाण्डव", "Dharmaraja", "Ajatashatru"],
+      "description": "Eldest Pandava, son of Kunti and Dharma, known for righteousness and truth."
+    },
+    "Bhima": {
+      "type": "character",
+      "aliases": ["भीम", "भीमसेन", "वृकोदर", "कौन्तेय", "Bhimasena", "Vrikodara"],
+      "description": "Second Pandava, son of Kunti and Vayu, of immense strength."
+    },
+    "Nakula": {
+      "type": "character",
+      "aliases": ["नकुल", "माद्रेय", "Madreya"],
+      "description": "Fourth Pandava, twin of Sahadeva, son of Madri and the Ashvins."
+    },
+    "Sahadeva": {
+      "type": "character",
+      "aliases": ["सहदेव", "माद्रेय", "Madreya"],
+      "description": "Fifth Pandava, twin of Nakula, son of Madri and the Ashvins, wise."
+    },
+    "Krishna": {
+      "type": "character",
+      "aliases": ["कृष्ण", "वासुदेव", "गोविन्द", "केशव", "माधव", "जनार्दन", "हृषीकेश", "मधुसूदन", "अच्युत", "वार्ष्णेय", "Vasudeva", "Govinda", "Keshava", "Madhava", "Janardana", "Hrishikesha", "Madhusudana", "Achyuta", "Varshneya"],
+      "description": "Avatar of Vishnu, charioteer and counsel of Arjuna, speaker of the Bhagavad Gita."
+    },
+    "Draupadi": {
+      "type": "character",
+      "aliases": ["द्रौपदी", "कृष्णा", "पाञ्चाली", "याज्ञसेनी", "द्रुपदात्मजा", "Panchali", "Yajnaseni", "Krishnaa"],
+      "description": "Daughter of Drupada, common wife of the five Pandavas."
+    },
+    "Duryodhana": {
+      "type": "character",
+      "aliases": ["दुर्योधन", "सुयोधन", "कौरव", "धार्तराष्ट्र", "Suyodhana", "Dhartarashtra"],
+      "description": "Eldest Kaurava, son of Dhritarashtra, principal antagonist."
+    },
+    "Karna": {
+      "type": "character",
+      "aliases": ["कर्ण", "राधेय", "वसुषेण", "अंगराज", "सूतपुत्र", "वैकर्तन", "Radheya", "Vasusena", "Anga-raja", "Vaikartana"],
+      "description": "Son of Kunti and Surya, raised by a charioteer, ally of Duryodhana."
+    },
+    "Bhishma": {
+      "type": "character",
+      "aliases": ["भीष्म", "देवव्रत", "गाङ्गेय", "शान्तनव", "पितामह", "Devavrata", "Gangeya", "Pitamaha"],
+      "description": "Grandsire of the Kurus, son of Shantanu and Ganga, bound by his vow."
+    },
+    "Drona": {
+      "type": "character",
+      "aliases": ["द्रोण", "द्रोणाचार्य", "भारद्वाज", "आचार्य", "Dronacharya", "Bharadwaja"],
+      "description": "Royal preceptor in arms to both Pandavas and Kauravas."
+    },
+    "Dhritarashtra": {
+      "type": "character",
+      "aliases": ["धृतराष्ट्र", "अम्बिकेय", "Ambikeya"],
+      "description": "Blind king of Hastinapura, father of the Kauravas."
+    },
+    "Kunti": {
+      "type": "character",
+      "aliases": ["कुन्ती", "पृथा", "Pritha"],
+      "description": "Mother of the three eldest Pandavas and, secretly, of Karna."
+    },
+    "Gandhari": {
+      "type": "character",
+      "aliases": ["गान्धारी", "Gandhari"],
+      "description": "Wife of Dhritarashtra, mother of the Kauravas, who blindfolds herself."
+    },
+    "Vidura": {
+      "type": "character",
+      "aliases": ["विदुर", "क्षत्ता", "Kshatta"],
+      "description": "Wise half-brother of Dhritarashtra and Pandu, counselor of the realm."
+    },
+    "Sanjaya": {
+      "type": "character",
+      "aliases": ["संजय", "सञ्जय", "गावल्गणि", "Gavalgani"],
+      "description": "Charioteer and bard who narrates the war to the blind king."
+    },
+    "Abhimanyu": {
+      "type": "character",
+      "aliases": ["अभिमन्यु", "सौभद्र", "आर्जुनि", "Saubhadra"],
+      "description": "Son of Arjuna and Subhadra, slain in the chakravyuha."
+    }
+  },
+  "locations": {
+    "Kurukshetra": {
+      "type": "location",
+      "aliases": ["कुरुक्षेत्र", "धर्मक्षेत्र", "Dharmakshetra"],
+      "description": "The sacred field where the great war is fought."
+    },
+    "Hastinapura": {
+      "type": "location",
+      "aliases": ["हस्तिनापुर", "हास्तिनपुर", "नागपुर", "Hastinapur"],
+      "description": "Capital of the Kuru kingdom."
+    },
+    "Indraprastha": {
+      "type": "location",
+      "aliases": ["इन्द्रप्रस्थ", "खाण्डवप्रस्थ", "Khandavaprastha"],
+      "description": "Capital built by the Pandavas."
+    },
+    "Naimisha Forest": {
+      "type": "location",
+      "aliases": ["नैमिषारण्य", "नैमिष", "Naimisharanya"],
+      "description": "Forest where the tale is recited to the assembled sages."
+    }
+  },
+  "concepts": {
+    "Dharma": {
+      "type": "concept",
+      "aliases": ["धर्म"],
+      "definition": "Righteous duty; the moral and cosmic order that sustains the world."
+    },
+    "Karma": {
+      "type": "concept",
+      "aliases": ["कर्म", "कर्मन्"],
+      "definition": "Action and its binding consequences across lives."
+    },
+    "Moksha": {
+      "type": "concept",
+      "aliases": ["मोक्ष"],
+      "definition": "Liberation from the cycle of rebirth."
+    },
+    "Yoga": {
+      "type": "concept",
+      "aliases": ["योग"],
+      "definition": "Disciplined union of the self with the divine; a path of practice."
+    },
+    "Artha": {
+      "type": "concept",
+      "aliases": ["अर्थ"],
+      "definition": "Worldly success, prosperity, and statecraft."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# Generated pipeline artifacts
+build/
+
+# Environment
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/

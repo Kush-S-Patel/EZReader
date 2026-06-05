@@ -1,0 +1,19 @@
+# Core
+pydantic>=2.6
+PyYAML>=6.0
+python-dotenv>=1.0
+
+# Orchestration
+langgraph>=0.2.0
+
+# Knowledge graph
+networkx>=3.2
+
+# LLM providers (optional at runtime; pipeline runs offline without them)
+openai>=1.30
+
+# Optional graph backend (uncomment to use Neo4j instead of NetworkX)
+# neo4j>=5.20
+
+# Optional vector memory (uncomment to enable semantic context retrieval)
+# qdrant-client>=1.9

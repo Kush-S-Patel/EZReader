@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ezreader"
+version = "0.1.0"
+description = "Agentic pipeline that recreates the Mahabharata as a faithful, modern, audience-aware retelling using knowledge graphs."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.6",
+    "PyYAML>=6.0",
+    "python-dotenv>=1.0",
+    "langgraph>=0.2.0",
+    "networkx>=3.2",
+    "openai>=1.30",
+]
+
+[project.scripts]
+ezreader = "ezreader.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ezreader*"]
+
+[tool.setuptools.package-data]
+ezreader = ["data/*.json"]
